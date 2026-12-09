@@ -2162,6 +2162,7 @@ window = {
 				{
 					text_single = {
 						text = "[CharacterWindow.GetTabItemsCount('relations')]"
+						visible = "[CharacterWindow.GetCharacter.IsLocalPlayer]"
 						align = nobaseline
 						default_format = "#low"
 
@@ -2818,7 +2819,7 @@ window = {
 
 				vbox = {
 					name = "relations_main_view"
-					visible = "[And( And( Not(CharacterWindow.AreRelationsExpanded( 'friends', 'rivals', 'lovers') ), Not(CharacterWindow.IsRelationExpanded('grudges')) ), Not(CharacterWindow.IsRelationExpanded('disciples')) ) ]"
+					visible = "[And( Or( Not(CharacterWindow.GetCharacter.IsLocalPlayer), Not(Or(CharacterWindow.IsRelationExpanded('friends'), CharacterWindow.IsRelationExpanded('rivals'))) ), Not(CharacterWindow.AreRelationsExpanded('lovers', 'grudges', 'disciples')) )]"
 
 					widget = {
 						name = "first_row"
@@ -3199,7 +3200,7 @@ window = {
 							### FRIENDS 7 PORTRAITS
 							vbox_character_row_relationship_item = {
 								name = "friends"
-								visible = "[Not( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' ) )]"
+								visible = "[And( CharacterWindow.GetCharacter.IsLocalPlayer, Not( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' ) ) )]"
 								layoutpolicy_vertical = expanding
 								layoutpolicy_horizontal = expanding
 
@@ -3226,7 +3227,7 @@ window = {
 							### FRIENDS 4 PORTRAITS
 							vbox_character_row_relationship_item = {
 								name = "friends_with_disciples"
-								visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' )]"
+								visible = "[And( CharacterWindow.GetCharacter.IsLocalPlayer, GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' ) )]"
 								layoutpolicy_vertical = expanding
 								layoutpolicy_horizontal = expanding
 
@@ -3313,6 +3314,7 @@ window = {
 						hbox = {
 							vbox_character_row_relationship_item = {
 								name = "rivals"
+								visible = "[CharacterWindow.GetCharacter.IsLocalPlayer]"
 								layoutpolicy_vertical = expanding
 								layoutpolicy_horizontal = expanding
 
@@ -3408,7 +3410,7 @@ window = {
 				### RIVALS EXPANDED
 				scrollbox = {
 					name = "rivals_expanded"
-					visible = "[CharacterWindow.IsRelationExpanded( 'rivals' )]"
+					visible = "[And( CharacterWindow.GetCharacter.IsLocalPlayer, CharacterWindow.IsRelationExpanded( 'rivals' ) )]"
 					size = { 100% 100% }
 
 					blockoverride "scrollbox_replace_vbox" {
@@ -3440,7 +3442,7 @@ window = {
 				### FRIENDS EXPANDED
 				scrollbox = {
 					name = "friends_expanded"
-					visible = "[CharacterWindow.IsRelationExpanded( 'friends' )]"
+					visible = "[And( CharacterWindow.GetCharacter.IsLocalPlayer, CharacterWindow.IsRelationExpanded( 'friends' ) )]"
 					size = { 100% 100% }
 
 					blockoverride "scrollbox_replace_vbox" {
